@@ -1,20 +1,22 @@
 # Air Quality Analysis Dashboard
 
 A Streamlit dashboard for exploring air pollution data, predicting pollutant
-levels / air quality category from environmental inputs, and viewing live
+levels and air quality category from environmental inputs, and viewing live
 air quality readings for US cities via the OpenAQ API.
+
+**Live demo:** https://live-pollutant-predictor.streamlit.app/
 
 ## Features
 
 - **EDA** — distributions, boxplots, and correlation heatmap for the pollution dataset
-- **Prediction** — adjust temperature, humidity, population density, and
-  proximity to industrial areas to get a predicted air quality category and
-  predicted pollutant levels (PM2.5, PM10, NO2, SO2, CO), via RandomForest
-  models trained on the fly
-- **Live Air Quality** — pick a US city and pull current sensor readings
+- **Prediction** — adjustable inputs for temperature, humidity, population
+  density, and proximity to industrial areas, producing a predicted air
+  quality category and predicted pollutant levels (PM2.5, PM10, NO2, SO2, CO)
+  via RandomForest models trained on the fly
+- **Live Air Quality** — city selection with current sensor readings pulled
   from OpenAQ
 
-## Project structure
+## Project Structure
 
 ```
 .
@@ -22,11 +24,11 @@ air quality readings for US cities via the OpenAQ API.
 ├── updated_pollution_dataset.csv   # Training data for EDA/Prediction
 ├── filtered_cities.csv             # City -> OpenAQ Location ID mapping
 ├── requirements.txt
-├── .env.example                    # Template for your local .env (not tracked)
+├── .env.example                    # Template for local .env (not tracked)
 ├── .gitignore
 └── scripts/
-    ├── fetch_locations.py          # (data prep) pull OpenAQ US locations
-    └── build_filtered_cities.py    # (data prep) build filtered_cities.csv
+    ├── fetch_locations.py          # Data prep: pull OpenAQ US locations
+    └── build_filtered_cities.py    # Data prep: build filtered_cities.csv
 ```
 
 ## Setup
@@ -39,23 +41,21 @@ air quality readings for US cities via the OpenAQ API.
    pip install -r requirements.txt
    ```
 
-2. Get a free API key from [OpenAQ](https://openaq.org). Copy the example
-   env file and add your key (needed for the "Live Air Quality" section):
+2. Copy the example environment file and add an OpenAQ API key (free,
+   available at openaq.org). This is required for the "Live Air Quality"
+   section:
 
    ```bash
    cp .env.example .env
    ```
 
-   Then open `.env` and replace the placeholder:
+   Then edit `.env`:
 
    ```
    OPENAQ_API_KEY=your_key_here
    ```
 
-   The app loads this automatically via `python-dotenv` — no need to
-   `export` it manually. `.env` is gitignored, so your key stays local.
-
-3. Run the app:
+3. Launch the app:
 
    ```bash
    streamlit run app.py
@@ -63,15 +63,20 @@ air quality readings for US cities via the OpenAQ API.
 
 ## Regenerating `filtered_cities.csv`
 
-`filtered_cities.csv` is pre-built and checked in, so you don't need to run
-anything to use the app. If you want to regenerate it (e.g. to pick up new
-OpenAQ locations):
+`filtered_cities.csv` is pre-built and checked into the repo, so no
+regeneration is needed to run the app. To refresh it with the latest OpenAQ
+locations:
 
 ```bash
 python scripts/fetch_locations.py        # -> US-location_ids_and_cities.csv
 python scripts/build_filtered_cities.py  # -> filtered_cities.csv
 ```
 
-`fetch_locations.py` loads `OPENAQ_API_KEY` from `.env`. `build_filtered_cities.py`
-doesn't call the API — it just needs `uscities.csv` (the
-SimpleMaps US Cities database) to be present in the project root.
+`fetch_locations.py` requires `OPENAQ_API_KEY` (loaded from `.env`).
+`build_filtered_cities.py` does not call the API; it requires `uscities.csv`
+(the SimpleMaps US Cities database) to be present in the project root.
+
+## Tech Stack
+
+Python, Streamlit, pandas, NumPy, scikit-learn, seaborn, Matplotlib, Plotly,
+OpenAQ API
